@@ -1,47 +1,25 @@
 module.exports = grammar({
-	name: 'todotxt',
+  name: "todotxt",
 
-	rules: {
-		source_file: ($) => repeat(seq(choice($.task, $.done_task), "\n")),
+  rules: {
+    source_file: ($) => repeat(seq(choice($.task, $.done_task), "\n")),
 
-		task: ($) =>
-			seq(
-				optional($.priority),
-				optional($.date),
-				$._task
-			),
+    task: ($) => seq(optional($.priority), optional($.date), $._task),
 
+    done_task: ($) => seq("x", optional($.date), optional($.date), $._task),
 
-		done_task: ($) =>
-			seq(
-				"x",
-				optional($.date),
-				optional($.date),
-				$._task
-			),
+    _task: ($) => seq(repeat1(choice($._word, $.project, $.context, $.kv))),
 
-		_task: ($) =>
-			seq(
-				repeat1(
-					choice(
-						$._word,
-						$.project,
-						$.context,
-						$.kv
-					)
-				)
-			),
+    date: ($) => /\d{4}-\d{2}-\d{2}/,
 
-		date: ($) => /\d{4}-\d{2}-\d{2}/,
+    project: ($) => /\+[^\s]+/,
 
-		project: ($) => /\+[^\s]+/,
+    context: ($) => /@[^\s]+/,
 
-		context: ($) => /@[^\s]+/,
+    kv: ($) => /[^\s:]+:[^\s:]+/,
 
-		kv: ($) => /[^\s:]+:[^\s:]+/,
+    priority: ($) => /\([A-Z]\)/,
 
-		priority: ($) => /\([A-Z]\)/,
-
-		_word: ($) => /[^\s]+/
-	}
-})
+    _word: ($) => /[^\s]+/,
+  },
+});

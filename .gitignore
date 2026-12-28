@@ -1,3 +1,14 @@
 node_modules/
 build/
-package-lock.json
+tmp/
+__pycache__/
+*.so
+*.dylib
+*.dll
+*.o
+*.obj
+*.wasm
+*.log
+log.html
+.DS_Store
+/poly.local.toml
