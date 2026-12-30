@@ -2,7 +2,10 @@ module.exports = grammar({
   name: "todotxt",
 
   rules: {
-    source_file: ($) => repeat(seq(choice($.task, $.done_task), "\n")),
+    source_file: ($) => {
+      const item = choice($.task, $.done_task);
+      return seq(repeat(seq(item, "\n")), optional(item));
+    },
 
     task: ($) => seq(optional($.priority), optional($.date), $._task),
 

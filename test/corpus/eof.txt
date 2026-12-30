@@ -1,0 +1,39 @@
+============================
+Task without a final newline
+============================
+
+hello world
+---
+
+(source_file
+  (task))
+
+=================================
+Done task without a final newline
+=================================
+
+x 2026-01-02 finished +ship
+---
+
+(source_file
+  (done_task
+    (date)
+    (project)))
+
+===============================================
+Line breaks still separate tasks at end of file
+===============================================
+
+(A) first +home
+x second @work
+third due:2026-01-02
+---
+
+(source_file
+  (task
+    (priority)
+    (project))
+  (done_task
+    (context))
+  (task
+    (kv)))
